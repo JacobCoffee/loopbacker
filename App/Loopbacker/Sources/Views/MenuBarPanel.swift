@@ -12,6 +12,7 @@ struct MenuBarPanel: View {
     @EnvironmentObject var appUpdater: AppUpdater
 
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.openSettings) private var openSettings
     @ObservedObject private var loginItem = LoginItem.shared
 
     private var engineStatus: EngineStatus {
@@ -334,6 +335,13 @@ struct MenuBarPanel: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                 Spacer()
+                Button("Settings…") {
+                    openSettings()
+                    NSApp.activate()
+                }
+                .buttonStyle(.borderless)
+                .font(.callout)
+                .help("Open Loopbacker's settings")
                 Button("Quit", role: .destructive) {
                     AppDelegate.forceQuit()
                 }

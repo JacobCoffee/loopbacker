@@ -239,6 +239,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApplication.shared.terminate(nil)
     }
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        DockIcon.applyStored()
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppearanceMode.applyStored()
         DefaultDeviceRestorer.shared.saveDefaults()
