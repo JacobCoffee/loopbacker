@@ -243,6 +243,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MenuBarOnly.applyStored()
     }
 
+    /// Opening the app again while it runs (Finder, Spotlight) makes macOS put an accessory app
+    /// back in the Dock, so Menu Bar Only has to be reapplied. Returning true keeps the default
+    /// handling, which opens the main window.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        MenuBarOnly.applyStored()
+        return true
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppearanceMode.applyStored()
         DefaultDeviceRestorer.shared.saveDefaults()
