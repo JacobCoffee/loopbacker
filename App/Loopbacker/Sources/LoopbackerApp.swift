@@ -240,7 +240,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
-        DockIcon.applyStored()
+        MenuBarOnly.applyStored()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

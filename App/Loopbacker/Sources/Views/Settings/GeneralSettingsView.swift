@@ -1,13 +1,13 @@
 import SwiftUI
 
 /// General settings: launch-at-login (reusing `LoginItem`, already surfaced in the menu bar
-/// panel/toolbar), the Dock icon, the Airwindows plugin library toggle, the `loopbacker://` URL
+/// panel/toolbar), menu bar only mode, the Airwindows plugin library toggle, the `loopbacker://` URL
 /// command opt-in, and the muted overlay's visibility and screen corner.
 struct GeneralSettingsView: View {
     @EnvironmentObject var micControl: MicControl
     @ObservedObject private var loginItem = LoginItem.shared
 
-    @AppStorage(DockIcon.hiddenKey) private var dockIconHidden = false
+    @AppStorage(MenuBarOnly.enabledKey) private var menuBarOnly = false
     @AppStorage("AirwindowsLibrary.isEnabled") private var airwindowsEnabled = true
     @AppStorage("Automation.allowURLCommands") private var allowURLCommands = false
     @AppStorage("MutedOverlay.isEnabled") private var overlayEnabled = true
@@ -39,12 +39,12 @@ struct GeneralSettingsView: View {
                 }
             }
 
-            Section("Dock") {
-                Toggle("Hide Dock Icon", isOn: Binding(
-                    get: { dockIconHidden },
-                    set: { dockIconHidden = $0; refreshDockIcon() }
+            Section("Dock & Menu Bar") {
+                Toggle("Menu Bar Only", isOn: Binding(
+                    get: { menuBarOnly },
+                    set: { menuBarOnly = $0; refreshMenuBarOnly() }
                 ))
-                .help("Show Loopbacker only in the menu bar. This also hides it from the app switcher (⌘-Tab)")
+                .help("Run Loopbacker from the menu bar, with no Dock icon. This also hides it from the app switcher (⌘-Tab)")
             }
 
             Section("Plugins") {
@@ -85,8 +85,8 @@ struct GeneralSettingsView: View {
         .onAppear { loginItem.refresh() }
     }
 
-    private func refreshDockIcon() {
-        DockIcon.applyStored()
+    private func refreshMenuBarOnly() {
+        MenuBarOnly.applyStored()
         // Changing the policy deactivates the app, which drops this window behind others.
         NSApp.activate()
     }
