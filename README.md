@@ -45,6 +45,7 @@ Loopbacker creates a virtual audio device on macOS that captures audio from any 
 - Automation rules switch scenes on their own — app launched/quit/frontmost, or a device connected/removed — with a fallback scene and a manual-override pause
 - Per-source fallback device list: rebinds to the next available device if the active one disappears, and switches back when it returns, with a notification
 - Open at Login: starts in the menu bar with routing live, no window (menu bar panel or **More** menu)
+- Menu Bar Only: hide the Dock icon and run from the menu bar (**Settings › General**)
 
 **Noise Suppression**
 

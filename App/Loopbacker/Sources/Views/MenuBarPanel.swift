@@ -12,6 +12,7 @@ struct MenuBarPanel: View {
     @EnvironmentObject var appUpdater: AppUpdater
 
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.openSettings) private var openSettings
     @ObservedObject private var loginItem = LoginItem.shared
 
     private var engineStatus: EngineStatus {
@@ -301,6 +302,16 @@ struct MenuBarPanel: View {
             .buttonStyle(.glassProminent)
             .tint(.loopbacker)
             .help("Open the Loopbacker window")
+
+            Button {
+                openSettings()
+                NSApp.activate()
+            } label: {
+                Label("Settings", systemImage: "gearshape")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            .help("Open Loopbacker's settings")
         }
         .controlSize(.large)
     }

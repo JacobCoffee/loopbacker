@@ -1,12 +1,13 @@
 import SwiftUI
 
 /// General settings: launch-at-login (reusing `LoginItem`, already surfaced in the menu bar
-/// panel/toolbar), the Airwindows plugin library toggle, the `loopbacker://` URL command
-/// opt-in, and the muted overlay's visibility and screen corner.
+/// panel/toolbar), menu bar only mode, the Airwindows plugin library toggle, the `loopbacker://` URL
+/// command opt-in, and the muted overlay's visibility and screen corner.
 struct GeneralSettingsView: View {
     @EnvironmentObject var micControl: MicControl
     @ObservedObject private var loginItem = LoginItem.shared
 
+    @AppStorage(MenuBarOnly.enabledKey) private var menuBarOnly = false
     @AppStorage("AirwindowsLibrary.isEnabled") private var airwindowsEnabled = true
     @AppStorage("Automation.allowURLCommands") private var allowURLCommands = false
     @AppStorage("MutedOverlay.isEnabled") private var overlayEnabled = true
@@ -36,6 +37,14 @@ struct GeneralSettingsView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+            }
+
+            Section("Dock & Menu Bar") {
+                Toggle("Menu Bar Only", isOn: Binding(
+                    get: { menuBarOnly },
+                    set: { menuBarOnly = $0; refreshMenuBarOnly() }
+                ))
+                .help("Run Loopbacker from the menu bar, with no Dock icon. This also hides it from the app switcher (⌘-Tab)")
             }
 
             Section("Plugins") {
@@ -74,6 +83,12 @@ struct GeneralSettingsView: View {
         }
         .formStyle(.grouped)
         .onAppear { loginItem.refresh() }
+    }
+
+    private func refreshMenuBarOnly() {
+        MenuBarOnly.applyStored()
+        // Changing the policy deactivates the app, which drops this window behind others.
+        NSApp.activate()
     }
 
     private func refreshOverlay() {
