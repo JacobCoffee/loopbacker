@@ -302,6 +302,16 @@ struct MenuBarPanel: View {
             .buttonStyle(.glassProminent)
             .tint(.loopbacker)
             .help("Open the Loopbacker window")
+
+            Button {
+                openSettings()
+                NSApp.activate()
+            } label: {
+                Label("Settings", systemImage: "gearshape")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.glass)
+            .help("Open Loopbacker's settings")
         }
         .controlSize(.large)
     }
@@ -335,13 +345,6 @@ struct MenuBarPanel: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Settings…") {
-                    openSettings()
-                    NSApp.activate()
-                }
-                .buttonStyle(.borderless)
-                .font(.callout)
-                .help("Open Loopbacker's settings")
                 Button("Quit", role: .destructive) {
                     AppDelegate.forceQuit()
                 }
