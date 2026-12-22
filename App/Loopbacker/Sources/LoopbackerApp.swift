@@ -243,8 +243,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MenuBarOnly.applyStored()
     }
 
-    /// Opening the app again while it runs (Finder, Spotlight) makes macOS put an accessory app
-    /// back in the Dock, so Menu Bar Only has to be reapplied. Returning true keeps the default
+    /// Opening the app again while it runs (Finder, Spotlight, a URL) makes macOS put an accessory
+    /// app back in the Dock, so Menu Bar Only has to be reapplied. URLs skip this method, so
+    /// `application(_:open:)` reapplies it too. Returning true keeps the default
     /// handling, which opens the main window.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         MenuBarOnly.applyStored()
@@ -269,6 +270,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// `.onOpenURL`, so it works even when the main window is closed: Loopbacker is a menu-bar
     /// app whose window often isn't open.
     func application(_ application: NSApplication, open urls: [URL]) {
+        MenuBarOnly.applyStored()
         URLCommandRouter.handle(urls)
     }
 
